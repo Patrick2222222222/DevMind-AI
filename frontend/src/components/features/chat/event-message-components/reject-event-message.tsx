@@ -1,10 +1,10 @@
 import React from "react";
-import { DevMind AIObservation } from "#/types/core/observations";
+import { DevMindAIObservation } from "#/types/core/observations";
 import { isRejectObservation } from "#/types/core/guards";
 import { ChatMessage } from "../chat-message";
 
 interface RejectEventMessageProps {
-  event: DevMind AIObservation;
+  event: DevMindAIObservation;
 }
 
 export function RejectEventMessage({ event }: RejectEventMessageProps) {

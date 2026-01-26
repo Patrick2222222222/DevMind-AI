@@ -188,7 +188,7 @@ describe("MicroagentManagement", () => {
   ];
 
   // Helper function to filter repositories with DevMind AI suffixes
-  const getRepositoriesWithDevMind AISuffix = (
+  const getRepositoriesWithDevMindAISuffix = (
     repositories: GitRepository[],
   ) => {
     return repositories.filter(
@@ -333,7 +333,7 @@ describe("MicroagentManagement", () => {
 
     // Mock the search repositories hook to return repositories with DevMind AI suffixes
     const mockSearchResults =
-      getRepositoriesWithDevMind AISuffix(mockRepositories);
+      getRepositoriesWithDevMindAISuffix(mockRepositories);
 
     mockSearchRepositoriesWithData(mockSearchResults);
 

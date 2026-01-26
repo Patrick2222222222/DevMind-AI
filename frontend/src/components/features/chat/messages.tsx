@@ -1,12 +1,12 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { createPortal } from "react-dom";
-import { DevMind AIAction } from "#/types/core/actions";
-import { DevMind AIObservation } from "#/types/core/observations";
+import { DevMindAIAction } from "#/types/core/actions";
+import { DevMindAIObservation } from "#/types/core/observations";
 import {
-  isDevMind AIAction,
-  isDevMind AIObservation,
-  isDevMind AIEvent,
+  isDevMindAIAction,
+  isDevMindAIObservation,
+  isDevMindAIEvent,
   isAgentStateChangeObservation,
   isFinishAction,
 } from "#/types/core/guards";
@@ -33,12 +33,12 @@ const isErrorEvent = (evt: unknown): evt is { error: true; message: string } =>
   evt.error === true;
 
 const isAgentStatusError = (evt: unknown): boolean =>
-  isDevMind AIEvent(evt) &&
+  isDevMindAIEvent(evt) &&
   isAgentStateChangeObservation(evt) &&
   evt.extras.agent_state === AgentState.ERROR;
 
 interface MessagesProps {
-  messages: (DevMind AIAction | DevMind AIObservation)[];
+  messages: (DevMindAIAction | DevMindAIObservation)[];
   isAwaitingUserConfirmation: boolean;
 }
 
@@ -72,10 +72,10 @@ export const Messages: React.FC<MessagesProps> = React.memo(
     const { t } = useTranslation();
 
     const actionHasObservationPair = React.useCallback(
-      (event: DevMind AIAction | DevMind AIObservation): boolean => {
-        if (isDevMind AIAction(event)) {
+      (event: DevMindAIAction | DevMindAIObservation): boolean => {
+        if (isDevMindAIAction(event)) {
           return !!messages.some(
-            (msg) => isDevMind AIObservation(msg) && msg.cause === event.id,
+            (msg) => isDevMindAIObservation(msg) && msg.cause === event.id,
           );
         }
 
@@ -125,7 +125,7 @@ export const Messages: React.FC<MessagesProps> = React.memo(
             ),
           );
         } else if (
-          isDevMind AIEvent(socketEvent) &&
+          isDevMindAIEvent(socketEvent) &&
           isAgentStateChangeObservation(socketEvent)
         ) {
           // Handle completion states
@@ -144,7 +144,7 @@ export const Messages: React.FC<MessagesProps> = React.memo(
             unsubscribeFromConversation(microagentConversationId);
           }
         } else if (
-          isDevMind AIEvent(socketEvent) &&
+          isDevMindAIEvent(socketEvent) &&
           isFinishAction(socketEvent)
         ) {
           // Check if the finish action contains a PR URL

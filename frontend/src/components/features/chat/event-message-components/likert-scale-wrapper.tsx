@@ -1,11 +1,11 @@
 import React from "react";
-import { DevMind AIAction } from "#/types/core/actions";
-import { DevMind AIObservation } from "#/types/core/observations";
+import { DevMindAIAction } from "#/types/core/actions";
+import { DevMindAIObservation } from "#/types/core/observations";
 import { isErrorObservation } from "#/types/core/guards";
 import { LikertScale } from "../../feedback/likert-scale";
 
 interface LikertScaleWrapperProps {
-  event: DevMind AIAction | DevMind AIObservation;
+  event: DevMindAIAction | DevMindAIObservation;
   isLastMessage: boolean;
   isInLast10Actions: boolean;
   config?: { APP_MODE?: string } | null;

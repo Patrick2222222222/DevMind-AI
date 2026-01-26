@@ -1,5 +1,5 @@
 import React from "react";
-import { DevMind AIEvent } from "#/types/v1/core";
+import { DevMindAIEvent } from "#/types/v1/core";
 import { EventMessage } from "./event-message";
 import { ChatMessage } from "../../features/chat/chat-message";
 import { useOptimisticUserMessageStore } from "#/stores/optimistic-user-message-store";
@@ -9,8 +9,8 @@ import { usePlanPreviewEvents } from "./hooks/use-plan-preview-events";
 // import MemoryIcon from "#/icons/memory_icon.svg?react";
 
 interface MessagesProps {
-  messages: DevMind AIEvent[]; // UI events (actions replaced by observations)
-  allEvents: DevMind AIEvent[]; // Full event history (for action lookup)
+  messages: DevMindAIEvent[]; // UI events (actions replaced by observations)
+  allEvents: DevMindAIEvent[]; // Full event history (for action lookup)
 }
 
 export const Messages: React.FC<MessagesProps> = React.memo(

@@ -1,8 +1,8 @@
-import { DevMind AIObservation } from "#/types/core/observations";
+import { DevMindAIObservation } from "#/types/core/observations";
 
 export type ObservationResultStatus = "success" | "error" | "timeout";
 
-export const getObservationResult = (event: DevMind AIObservation) => {
+export const getObservationResult = (event: DevMindAIObservation) => {
   const hasContent = event.content.length > 0;
   const contentIncludesError = event.content.toLowerCase().includes("error:");
 

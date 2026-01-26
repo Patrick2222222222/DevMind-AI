@@ -1,7 +1,7 @@
 import React from "react";
-import { DevMind AIAction } from "#/types/core/actions";
-import { DevMind AIObservation } from "#/types/core/observations";
-import { isDevMind AIAction, isDevMind AIObservation } from "#/types/core/guards";
+import { DevMindAIAction } from "#/types/core/actions";
+import { DevMindAIObservation } from "#/types/core/observations";
+import { isDevMindAIAction, isDevMindAIObservation } from "#/types/core/guards";
 import { ChatMessage } from "../chat-message";
 import { GenericEventMessage } from "../generic-event-message";
 import { ConfirmationButtons } from "#/components/shared/buttons/confirmation-buttons";
@@ -13,7 +13,7 @@ const hasThoughtProperty = (
 ): obj is { thought: string } => "thought" in obj && !!obj.thought;
 
 interface GenericEventMessageWrapperProps {
-  event: DevMind AIAction | DevMind AIObservation;
+  event: DevMindAIAction | DevMindAIObservation;
   shouldShowConfirmationButtons: boolean;
 }
 
@@ -23,7 +23,7 @@ export function GenericEventMessageWrapper({
 }: GenericEventMessageWrapperProps) {
   return (
     <div>
-      {isDevMind AIAction(event) &&
+      {isDevMindAIAction(event) &&
         hasThoughtProperty(event.args) &&
         event.action !== "think" && (
           <ChatMessage type="agent" message={event.args.thought} />
@@ -33,7 +33,7 @@ export function GenericEventMessageWrapper({
         title={getEventContent(event).title}
         details={getEventContent(event).details}
         success={
-          isDevMind AIObservation(event)
+          isDevMindAIObservation(event)
             ? getObservationResult(event)
             : undefined
         }

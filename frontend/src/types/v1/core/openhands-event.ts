@@ -18,7 +18,7 @@ import {
  * Union type representing all possible DevMind AI events.
  * This includes all main event types that can occur in the system.
  */
-export type DevMind AIEvent =
+export type DevMindAIEvent =
   // Core action and observation events
   | ActionEvent
   | MessageEvent

@@ -12,8 +12,8 @@ import { Provider } from "#/types/settings";
 import {
   cn,
   shouldIncludeRepository,
-  getDevMind AIQuery,
-  hasDevMind AISuffix,
+  getDevMindAIQuery,
+  hasDevMindAISuffix,
 } from "#/utils/utils";
 import { sanitizeQuery } from "#/utils/sanitize-query";
 import { I18nKey } from "#/i18n/declaration";
@@ -64,7 +64,7 @@ export function MicroagentManagementSidebar({
     data: userAndOrgLevelRepositorySearchResults,
     isLoading: isUserAndOrgLevelRepositoryLoading,
   } = useSearchRepositories(
-    getDevMind AIQuery(selectedProvider),
+    getDevMindAIQuery(selectedProvider),
     selectedProvider,
     false,
     500,
@@ -130,7 +130,7 @@ export function MicroagentManagementSidebar({
     if (userAndOrgLevelRepositorySearchResults?.length) {
       userAndOrgLevelRepositorySearchResults.forEach((repo: GitRepository) => {
         if (
-          hasDevMind AISuffix(repo, selectedProvider) &&
+          hasDevMindAISuffix(repo, selectedProvider) &&
           shouldIncludeRepository(repo, debouncedSearchQuery)
         ) {
           if (repo.owner_type === "user") {
@@ -163,7 +163,7 @@ export function MicroagentManagementSidebar({
 
     filteredRepositories.forEach((repo: GitRepository) => {
       // Only include repositories that don't have the DevMind AI suffix
-      if (!hasDevMind AISuffix(repo, selectedProvider)) {
+      if (!hasDevMindAISuffix(repo, selectedProvider)) {
         otherRepos.push(repo);
       }
     });

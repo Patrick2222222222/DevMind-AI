@@ -7,9 +7,9 @@ import React, {
   useRef,
 } from "react";
 import { io, Socket } from "socket.io-client";
-import { DevMind AIParsedEvent } from "#/types/core";
+import { DevMindAIParsedEvent } from "#/types/core";
 import {
-  isDevMind AIEvent,
+  isDevMindAIEvent,
   isAgentStateChangeObservation,
   isStatusUpdate,
 } from "#/types/core/guards";
@@ -24,7 +24,7 @@ import { Provider } from "#/types/settings";
 interface ConversationSocket {
   socket: Socket;
   isConnected: boolean;
-  events: DevMind AIParsedEvent[];
+  events: DevMindAIParsedEvent[];
 }
 
 interface ConversationSubscriptionsContextType {
@@ -39,7 +39,7 @@ interface ConversationSubscriptionsContextType {
   }) => void;
   unsubscribeFromConversation: (conversationId: string) => void;
   isSubscribedToConversation: (conversationId: string) => boolean;
-  getEventsForConversation: (conversationId: string) => DevMind AIParsedEvent[];
+  getEventsForConversation: (conversationId: string) => DevMindAIParsedEvent[];
 }
 
 const ConversationSubscriptionsContext =
@@ -65,8 +65,8 @@ const isErrorEvent = (
   "message" in event &&
   typeof event.message === "string";
 
-const isAgentStatusError = (event: unknown): event is DevMind AIParsedEvent =>
-  isDevMind AIEvent(event) &&
+const isAgentStatusError = (event: unknown): event is DevMindAIParsedEvent =>
+  isDevMindAIEvent(event) &&
   isAgentStateChangeObservation(event) &&
   event.extras.agent_state === AgentState.ERROR;
 
@@ -162,7 +162,7 @@ export function ConversationSubscriptionsProvider({
         }
 
         // Update the events for this subscription
-        if (isDevMind AIEvent(event)) {
+        if (isDevMindAIEvent(event)) {
           setConversationSockets((prev) => {
             // Make sure the conversation still exists in our state
             if (!prev[conversationId]) return prev;
@@ -188,7 +188,7 @@ export function ConversationSubscriptionsProvider({
             renderConversationCreatedToast(conversationId);
           }
         } else if (
-          isDevMind AIEvent(event) &&
+          isDevMindAIEvent(event) &&
           isAgentStateChangeObservation(event)
         ) {
           if (event.extras.agent_state === AgentState.FINISHED) {

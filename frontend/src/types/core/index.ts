@@ -1,11 +1,11 @@
-import { DevMind AIAction } from "./actions";
-import { DevMind AIObservation } from "./observations";
-import { DevMind AIVariance } from "./variances";
+import { DevMindAIAction } from "./actions";
+import { DevMindAIObservation } from "./observations";
+import { DevMindAIVariance } from "./variances";
 
 /**
  * @deprecated Will be removed once we fully transition to v1 events
  */
-export type DevMind AIParsedEvent =
-  | DevMind AIAction
-  | DevMind AIObservation
-  | DevMind AIVariance;
+export type DevMindAIParsedEvent =
+  | DevMindAIAction
+  | DevMindAIObservation
+  | DevMindAIVariance;

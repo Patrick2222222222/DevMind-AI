@@ -1,8 +1,8 @@
-import { DevMind AIParsedEvent } from ".";
+import { DevMindAIParsedEvent } from ".";
 import {
   UserMessageAction,
   AssistantMessageAction,
-  DevMind AIAction,
+  DevMindAIAction,
   SystemMessageAction,
   CommandAction,
   FinishAction,
@@ -13,14 +13,14 @@ import {
   CommandObservation,
   ErrorObservation,
   MCPObservation,
-  DevMind AIObservation,
+  DevMindAIObservation,
   TaskTrackingObservation,
 } from "./observations";
 import { StatusUpdate } from "./variances";
 
-export const isDevMind AIEvent = (
+export const isDevMindAIEvent = (
   event: unknown,
-): event is DevMind AIParsedEvent =>
+): event is DevMindAIParsedEvent =>
   typeof event === "object" &&
   event !== null &&
   "id" in event &&
@@ -28,76 +28,76 @@ export const isDevMind AIEvent = (
   "message" in event &&
   "timestamp" in event;
 
-export const isDevMind AIAction = (
-  event: DevMind AIParsedEvent,
-): event is DevMind AIAction => "action" in event;
+export const isDevMindAIAction = (
+  event: DevMindAIParsedEvent,
+): event is DevMindAIAction => "action" in event;
 
-export const isDevMind AIObservation = (
-  event: DevMind AIParsedEvent,
-): event is DevMind AIObservation => "observation" in event;
+export const isDevMindAIObservation = (
+  event: DevMindAIParsedEvent,
+): event is DevMindAIObservation => "observation" in event;
 
 export const isUserMessage = (
-  event: DevMind AIParsedEvent,
+  event: DevMindAIParsedEvent,
 ): event is UserMessageAction =>
-  isDevMind AIAction(event) &&
+  isDevMindAIAction(event) &&
   event.source === "user" &&
   event.action === "message";
 
 export const isAssistantMessage = (
-  event: DevMind AIParsedEvent,
+  event: DevMindAIParsedEvent,
 ): event is AssistantMessageAction =>
-  isDevMind AIAction(event) &&
+  isDevMindAIAction(event) &&
   event.source === "agent" &&
   (event.action === "message" || event.action === "finish");
 
 export const isErrorObservation = (
-  event: DevMind AIParsedEvent,
+  event: DevMindAIParsedEvent,
 ): event is ErrorObservation =>
-  isDevMind AIObservation(event) && event.observation === "error";
+  isDevMindAIObservation(event) && event.observation === "error";
 
 export const isCommandAction = (
-  event: DevMind AIParsedEvent,
-): event is CommandAction => isDevMind AIAction(event) && event.action === "run";
+  event: DevMindAIParsedEvent,
+): event is CommandAction => isDevMindAIAction(event) && event.action === "run";
 
 export const isAgentStateChangeObservation = (
-  event: DevMind AIParsedEvent,
+  event: DevMindAIParsedEvent,
 ): event is AgentStateChangeObservation =>
-  isDevMind AIObservation(event) && event.observation === "agent_state_changed";
+  isDevMindAIObservation(event) && event.observation === "agent_state_changed";
 
 export const isCommandObservation = (
-  event: DevMind AIParsedEvent,
+  event: DevMindAIParsedEvent,
 ): event is CommandObservation =>
-  isDevMind AIObservation(event) && event.observation === "run";
+  isDevMindAIObservation(event) && event.observation === "run";
 
 export const isFinishAction = (
-  event: DevMind AIParsedEvent,
+  event: DevMindAIParsedEvent,
 ): event is FinishAction =>
-  isDevMind AIAction(event) && event.action === "finish";
+  isDevMindAIAction(event) && event.action === "finish";
 
 export const isSystemMessage = (
-  event: DevMind AIParsedEvent,
+  event: DevMindAIParsedEvent,
 ): event is SystemMessageAction =>
-  isDevMind AIAction(event) && event.action === "system";
+  isDevMindAIAction(event) && event.action === "system";
 
 export const isRejectObservation = (
-  event: DevMind AIParsedEvent,
-): event is DevMind AIObservation =>
-  isDevMind AIObservation(event) && event.observation === "user_rejected";
+  event: DevMindAIParsedEvent,
+): event is DevMindAIObservation =>
+  isDevMindAIObservation(event) && event.observation === "user_rejected";
 
 export const isMcpObservation = (
-  event: DevMind AIParsedEvent,
+  event: DevMindAIParsedEvent,
 ): event is MCPObservation =>
-  isDevMind AIObservation(event) && event.observation === "mcp";
+  isDevMindAIObservation(event) && event.observation === "mcp";
 
 export const isTaskTrackingAction = (
-  event: DevMind AIParsedEvent,
+  event: DevMindAIParsedEvent,
 ): event is TaskTrackingAction =>
-  isDevMind AIAction(event) && event.action === "task_tracking";
+  isDevMindAIAction(event) && event.action === "task_tracking";
 
 export const isTaskTrackingObservation = (
-  event: DevMind AIParsedEvent,
+  event: DevMindAIParsedEvent,
 ): event is TaskTrackingObservation =>
-  isDevMind AIObservation(event) && event.observation === "task_tracking";
+  isDevMindAIObservation(event) && event.observation === "task_tracking";
 
 export const isStatusUpdate = (event: unknown): event is StatusUpdate =>
   typeof event === "object" &&
@@ -107,6 +107,6 @@ export const isStatusUpdate = (event: unknown): event is StatusUpdate =>
   "id" in event;
 
 export const isActionOrObservation = (
-  event: DevMind AIParsedEvent,
-): event is DevMind AIAction | DevMind AIObservation =>
-  isDevMind AIAction(event) || isDevMind AIObservation(event);
+  event: DevMindAIParsedEvent,
+): event is DevMindAIAction | DevMindAIObservation =>
+  isDevMindAIAction(event) || isDevMindAIObservation(event);

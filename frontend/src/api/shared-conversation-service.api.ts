@@ -1,4 +1,4 @@
-import { DevMind AIEvent } from "#/types/v1/core";
+import { DevMindAIEvent } from "#/types/v1/core";
 import { openHands } from "./open-hands-axios";
 
 export interface SharedConversation {
@@ -19,7 +19,7 @@ export interface SharedConversation {
 }
 
 export interface EventPage {
-  items: DevMind AIEvent[];
+  items: DevMindAIEvent[];
   next_page_id: string | null;
 }
 

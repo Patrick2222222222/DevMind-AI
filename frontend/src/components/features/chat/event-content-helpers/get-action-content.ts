@@ -7,7 +7,7 @@ import {
   BrowseInteractiveAction,
   MCPAction,
   ThinkAction,
-  DevMind AIAction,
+  DevMindAIAction,
   FinishAction,
   TaskTrackingAction,
 } from "#/types/core/actions";
@@ -114,7 +114,7 @@ const getTaskTrackingActionContent = (event: TaskTrackingAction): string => {
 
 const getNoContentActionContent = (): string => "";
 
-export const getActionContent = (event: DevMind AIAction): string => {
+export const getActionContent = (event: DevMindAIAction): string => {
   switch (event.action) {
     case "read":
     case "edit":

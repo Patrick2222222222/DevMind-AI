@@ -29,11 +29,11 @@ import { DEFAULT_SETTINGS } from "#/services/settings";
 import { getProviderId } from "#/utils/map-provider";
 import { DEFAULT_OPENHANDS_MODEL } from "#/utils/verified-models";
 
-interface DevMind AIApiKeyHelpProps {
+interface DevMindAIApiKeyHelpProps {
   testId: string;
 }
 
-function DevMind AIApiKeyHelp({ testId }: DevMind AIApiKeyHelpProps) {
+function DevMindAIApiKeyHelp({ testId }: DevMindAIApiKeyHelpProps) {
   const { t } = useTranslation();
 
   return (
@@ -115,7 +115,7 @@ function LlmSettingsScreen() {
 
   const isSaasMode = config?.APP_MODE === "saas";
 
-  const isDevMind AIProvider = () => {
+  const isDevMindAIProvider = () => {
     if (view === "basic") {
       return selectedProvider === "devmind";
     }
@@ -130,7 +130,7 @@ function LlmSettingsScreen() {
     return false;
   };
 
-  const shouldUseDevMind AIKey = isDevMind AIProvider() && isSaasMode;
+  const shouldUseDevMindAIKey = isDevMindAIProvider() && isSaasMode;
 
   // Determine if we should hide the agent dropdown when V1 conversation API is enabled
   const isV1Enabled = settings?.v1_enabled;
@@ -226,7 +226,7 @@ function LlmSettingsScreen() {
     const fullLlmModel = provider && model && `${provider}/${model}`;
 
     // Use DevMind AI-managed key for DevMind AI provider in SaaS mode
-    const finalApiKey = shouldUseDevMind AIKey ? null : apiKey;
+    const finalApiKey = shouldUseDevMindAIKey ? null : apiKey;
 
     saveSettings(
       {
@@ -277,7 +277,7 @@ function LlmSettingsScreen() {
       ?.toString();
 
     // Use DevMind AI-managed key for DevMind AI provider in SaaS mode
-    const finalApiKey = shouldUseDevMind AIKey ? null : apiKey;
+    const finalApiKey = shouldUseDevMindAIKey ? null : apiKey;
 
     saveSettings(
       {
@@ -519,12 +519,12 @@ function LlmSettingsScreen() {
                   />
                   {(settings.llm_model?.startsWith("devmind/") ||
                     currentSelectedModel?.startsWith("devmind/")) && (
-                    <DevMind AIApiKeyHelp testId="devmind-api-key-help" />
+                    <DevMindAIApiKeyHelp testId="devmind-api-key-help" />
                   )}
                 </>
               )}
 
-              {!shouldUseDevMind AIKey && (
+              {!shouldUseDevMindAIKey && (
                 <>
                   <SettingsInput
                     testId="llm-api-key-input"
@@ -569,7 +569,7 @@ function LlmSettingsScreen() {
               />
               {(settings.llm_model?.startsWith("devmind/") ||
                 currentSelectedModel?.startsWith("devmind/")) && (
-                <DevMind AIApiKeyHelp testId="devmind-api-key-help-2" />
+                <DevMindAIApiKeyHelp testId="devmind-api-key-help-2" />
               )}
 
               <SettingsInput
@@ -583,7 +583,7 @@ function LlmSettingsScreen() {
                 onChange={handleBaseUrlIsDirty}
               />
 
-              {!shouldUseDevMind AIKey && (
+              {!shouldUseDevMindAIKey && (
                 <>
                   <SettingsInput
                     testId="llm-api-key-input"

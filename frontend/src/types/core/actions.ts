@@ -1,7 +1,7 @@
-import { DevMind AIActionEvent } from "./base";
+import { DevMindAIActionEvent } from "./base";
 import { ActionSecurityRisk } from "#/stores/security-analyzer-store";
 
-export interface UserMessageAction extends DevMind AIActionEvent<"message"> {
+export interface UserMessageAction extends DevMindAIActionEvent<"message"> {
   source: "user";
   args: {
     content: string;
@@ -10,7 +10,7 @@ export interface UserMessageAction extends DevMind AIActionEvent<"message"> {
   };
 }
 
-export interface SystemMessageAction extends DevMind AIActionEvent<"system"> {
+export interface SystemMessageAction extends DevMindAIActionEvent<"system"> {
   source: "agent" | "environment";
   args: {
     content: string;
@@ -20,7 +20,7 @@ export interface SystemMessageAction extends DevMind AIActionEvent<"system"> {
   };
 }
 
-export interface CommandAction extends DevMind AIActionEvent<"run"> {
+export interface CommandAction extends DevMindAIActionEvent<"run"> {
   source: "agent" | "user";
   args: {
     command: string;
@@ -31,7 +31,7 @@ export interface CommandAction extends DevMind AIActionEvent<"run"> {
   };
 }
 
-export interface AssistantMessageAction extends DevMind AIActionEvent<"message"> {
+export interface AssistantMessageAction extends DevMindAIActionEvent<"message"> {
   source: "agent";
   args: {
     thought: string;
@@ -41,7 +41,7 @@ export interface AssistantMessageAction extends DevMind AIActionEvent<"message">
   };
 }
 
-export interface IPythonAction extends DevMind AIActionEvent<"run_ipython"> {
+export interface IPythonAction extends DevMindAIActionEvent<"run_ipython"> {
   source: "agent";
   args: {
     code: string;
@@ -52,14 +52,14 @@ export interface IPythonAction extends DevMind AIActionEvent<"run_ipython"> {
   };
 }
 
-export interface ThinkAction extends DevMind AIActionEvent<"think"> {
+export interface ThinkAction extends DevMindAIActionEvent<"think"> {
   source: "agent";
   args: {
     thought: string;
   };
 }
 
-export interface FinishAction extends DevMind AIActionEvent<"finish"> {
+export interface FinishAction extends DevMindAIActionEvent<"finish"> {
   source: "agent";
   args: {
     final_thought: string;
@@ -68,7 +68,7 @@ export interface FinishAction extends DevMind AIActionEvent<"finish"> {
   };
 }
 
-export interface DelegateAction extends DevMind AIActionEvent<"delegate"> {
+export interface DelegateAction extends DevMindAIActionEvent<"delegate"> {
   source: "agent";
   timeout: number;
   args: {
@@ -78,7 +78,7 @@ export interface DelegateAction extends DevMind AIActionEvent<"delegate"> {
   };
 }
 
-export interface BrowseAction extends DevMind AIActionEvent<"browse"> {
+export interface BrowseAction extends DevMindAIActionEvent<"browse"> {
   source: "agent";
   args: {
     url: string;
@@ -86,7 +86,7 @@ export interface BrowseAction extends DevMind AIActionEvent<"browse"> {
   };
 }
 
-export interface BrowseInteractiveAction extends DevMind AIActionEvent<"browse_interactive"> {
+export interface BrowseInteractiveAction extends DevMindAIActionEvent<"browse_interactive"> {
   source: "agent";
   timeout: number;
   args: {
@@ -96,7 +96,7 @@ export interface BrowseInteractiveAction extends DevMind AIActionEvent<"browse_i
   };
 }
 
-export interface FileReadAction extends DevMind AIActionEvent<"read"> {
+export interface FileReadAction extends DevMindAIActionEvent<"read"> {
   source: "agent";
   args: {
     path: string;
@@ -107,7 +107,7 @@ export interface FileReadAction extends DevMind AIActionEvent<"read"> {
   };
 }
 
-export interface FileWriteAction extends DevMind AIActionEvent<"write"> {
+export interface FileWriteAction extends DevMindAIActionEvent<"write"> {
   source: "agent";
   args: {
     path: string;
@@ -116,7 +116,7 @@ export interface FileWriteAction extends DevMind AIActionEvent<"write"> {
   };
 }
 
-export interface FileEditAction extends DevMind AIActionEvent<"edit"> {
+export interface FileEditAction extends DevMindAIActionEvent<"edit"> {
   source: "agent";
   args: {
     path: string;
@@ -135,14 +135,14 @@ export interface FileEditAction extends DevMind AIActionEvent<"edit"> {
   };
 }
 
-export interface RejectAction extends DevMind AIActionEvent<"reject"> {
+export interface RejectAction extends DevMindAIActionEvent<"reject"> {
   source: "agent";
   args: {
     thought: string;
   };
 }
 
-export interface RecallAction extends DevMind AIActionEvent<"recall"> {
+export interface RecallAction extends DevMindAIActionEvent<"recall"> {
   source: "agent";
   args: {
     recall_type: "workspace_context" | "knowledge";
@@ -151,7 +151,7 @@ export interface RecallAction extends DevMind AIActionEvent<"recall"> {
   };
 }
 
-export interface MCPAction extends DevMind AIActionEvent<"call_tool_mcp"> {
+export interface MCPAction extends DevMindAIActionEvent<"call_tool_mcp"> {
   source: "agent";
   args: {
     name: string;
@@ -160,7 +160,7 @@ export interface MCPAction extends DevMind AIActionEvent<"call_tool_mcp"> {
   };
 }
 
-export interface TaskTrackingAction extends DevMind AIActionEvent<"task_tracking"> {
+export interface TaskTrackingAction extends DevMindAIActionEvent<"task_tracking"> {
   source: "agent";
   args: {
     command: string;
@@ -174,7 +174,7 @@ export interface TaskTrackingAction extends DevMind AIActionEvent<"task_tracking
   };
 }
 
-export type DevMind AIAction =
+export type DevMindAIAction =
   | UserMessageAction
   | AssistantMessageAction
   | SystemMessageAction

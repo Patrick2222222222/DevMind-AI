@@ -6,7 +6,7 @@ import EventLogger from "#/utils/event-logger";
 import { handleAssistantMessage } from "#/services/actions";
 import { showChatError, trackError } from "#/utils/error-handler";
 import { useRate } from "#/hooks/use-rate";
-import { DevMind AIParsedEvent } from "#/types/core";
+import { DevMindAIParsedEvent } from "#/types/core";
 import {
   AssistantMessageAction,
   CommandAction,
@@ -20,8 +20,8 @@ import { useActiveConversation } from "#/hooks/query/use-active-conversation";
 import {
   isAgentStateChangeObservation,
   isErrorObservation,
-  isDevMind AIAction,
-  isDevMind AIObservation,
+  isDevMindAIAction,
+  isDevMindAIObservation,
   isStatusUpdate,
   isUserMessage,
 } from "#/types/core/guards";
@@ -42,7 +42,7 @@ const hasValidMessageProperty = (obj: unknown): obj is { message: string } =>
   "message" in obj &&
   typeof obj.message === "string";
 
-const isDevMind AIEvent = (event: unknown): event is DevMind AIParsedEvent =>
+const isDevMindAIEvent = (event: unknown): event is DevMindAIParsedEvent =>
   typeof event === "object" &&
   event !== null &&
   "id" in event &&
@@ -51,18 +51,18 @@ const isDevMind AIEvent = (event: unknown): event is DevMind AIParsedEvent =>
   "timestamp" in event;
 
 const isFileWriteAction = (
-  event: DevMind AIParsedEvent,
+  event: DevMindAIParsedEvent,
 ): event is FileWriteAction => "action" in event && event.action === "write";
 
 const isFileEditAction = (
-  event: DevMind AIParsedEvent,
+  event: DevMindAIParsedEvent,
 ): event is FileEditAction => "action" in event && event.action === "edit";
 
-const isCommandAction = (event: DevMind AIParsedEvent): event is CommandAction =>
+const isCommandAction = (event: DevMindAIParsedEvent): event is CommandAction =>
   "action" in event && event.action === "run";
 
 const isAssistantMessage = (
-  event: DevMind AIParsedEvent,
+  event: DevMindAIParsedEvent,
 ): event is AssistantMessageAction =>
   "source" in event &&
   "type" in event &&
@@ -70,7 +70,7 @@ const isAssistantMessage = (
   event.type === "message";
 
 const isMessageAction = (
-  event: DevMind AIParsedEvent,
+  event: DevMindAIParsedEvent,
 ): event is UserMessageAction | AssistantMessageAction =>
   isUserMessage(event) || isAssistantMessage(event);
 
@@ -188,7 +188,7 @@ export function WsClientProvider({
   function handleMessage(event: Record<string, unknown>) {
     handleAssistantMessage(event);
 
-    if (isDevMind AIEvent(event)) {
+    if (isDevMindAIEvent(event)) {
       const isStatusUpdateError =
         isStatusUpdate(event) && event.type === "error";
 
@@ -212,8 +212,8 @@ export function WsClientProvider({
         return;
       }
 
-      if (isDevMind AIAction(event) || isDevMind AIObservation(event)) {
-        addEvent(event); // Event is already DevMind AIParsedEvent
+      if (isDevMindAIAction(event) || isDevMindAIObservation(event)) {
+        addEvent(event); // Event is already DevMindAIParsedEvent
       }
 
       if (isErrorObservation(event)) {

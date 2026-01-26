@@ -1,7 +1,7 @@
 import { Trans } from "react-i18next";
-import { DevMind AIAction } from "#/types/core/actions";
-import { isDevMind AIAction, isDevMind AIObservation } from "#/types/core/guards";
-import { DevMind AIObservation } from "#/types/core/observations";
+import { DevMindAIAction } from "#/types/core/actions";
+import { isDevMindAIAction, isDevMindAIObservation } from "#/types/core/guards";
+import { DevMindAIObservation } from "#/types/core/observations";
 import { MonoComponent } from "../mono-component";
 import { PathComponent } from "../path-component";
 import { getActionContent } from "./get-action-content";
@@ -22,12 +22,12 @@ const trimText = (text: string, maxLength: number): string => {
 };
 
 export const getEventContent = (
-  event: DevMind AIAction | DevMind AIObservation,
+  event: DevMindAIAction | DevMindAIObservation,
 ) => {
   let title: React.ReactNode = "";
   let details: string = "";
 
-  if (isDevMind AIAction(event)) {
+  if (isDevMindAIAction(event)) {
     const actionKey = `ACTION_MESSAGE$${event.action.toUpperCase()}`;
 
     // If translation key exists, use Trans component
@@ -55,7 +55,7 @@ export const getEventContent = (
     details = getActionContent(event);
   }
 
-  if (isDevMind AIObservation(event)) {
+  if (isDevMindAIObservation(event)) {
     const observationKey = `OBSERVATION_MESSAGE$${event.observation.toUpperCase()}`;
 
     // If translation key exists, use Trans component

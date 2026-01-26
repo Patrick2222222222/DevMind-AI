@@ -40,7 +40,7 @@ export interface StatusUpdate {
   message: string;
 }
 
-export type DevMind AIVariance =
+export type DevMindAIVariance =
   | TokenConfig
   | InitConfig
   | LocalUserMessageAction

@@ -1,16 +1,16 @@
 import React from "react";
-import { DevMind AIAction } from "#/types/core/actions";
+import { DevMindAIAction } from "#/types/core/actions";
 import {
   isUserMessage,
   isErrorObservation,
   isAssistantMessage,
-  isDevMind AIAction,
+  isDevMindAIAction,
   isFinishAction,
   isRejectObservation,
   isMcpObservation,
   isTaskTrackingObservation,
 } from "#/types/core/guards";
-import { DevMind AIObservation } from "#/types/core/observations";
+import { DevMindAIObservation } from "#/types/core/observations";
 import { MicroagentStatus } from "#/types/microagent-status";
 import { useConfig } from "#/hooks/query/use-config";
 import { useFeedbackExists } from "#/hooks/query/use-feedback-exists";
@@ -26,7 +26,7 @@ import {
 } from "./event-message-components";
 
 interface EventMessageProps {
-  event: DevMind AIAction | DevMind AIObservation;
+  event: DevMindAIAction | DevMindAIObservation;
   hasObservationPair: boolean;
   isAwaitingUserConfirmation: boolean;
   isLastMessage: boolean;
@@ -82,7 +82,7 @@ export function EventMessage({
   }
 
   // Observation pairs with DevMind AI actions
-  if (hasObservationPair && isDevMind AIAction(event)) {
+  if (hasObservationPair && isDevMindAIAction(event)) {
     return (
       <ObservationPairEventMessage
         event={event}

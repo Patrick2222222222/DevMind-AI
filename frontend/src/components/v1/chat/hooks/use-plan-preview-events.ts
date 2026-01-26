@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { DevMind AIEvent } from "#/types/v1/core";
+import { DevMindAIEvent } from "#/types/v1/core";
 import {
   isUserMessageEvent,
   isPlanningFileEditorObservationEvent,
@@ -13,9 +13,9 @@ import {
  * @param events - The full list of events
  * @returns Array of phases, where each phase is an array of events
  */
-function groupEventsByPhase(events: DevMind AIEvent[]): DevMind AIEvent[][] {
-  const phases: DevMind AIEvent[][] = [];
-  let currentPhase: DevMind AIEvent[] = [];
+function groupEventsByPhase(events: DevMindAIEvent[]): DevMindAIEvent[][] {
+  const phases: DevMindAIEvent[][] = [];
+  let currentPhase: DevMindAIEvent[] = [];
 
   for (const event of events) {
     if (isUserMessageEvent(event)) {
@@ -45,7 +45,7 @@ function groupEventsByPhase(events: DevMind AIEvent[]): DevMind AIEvent[][] {
  * @returns The event ID of the last PlanningFileEditorObservation, or null
  */
 function findLastPlanningObservationInPhase(
-  phase: DevMind AIEvent[],
+  phase: DevMindAIEvent[],
 ): string | null {
   // Iterate backwards to find the last one
   for (let i = phase.length - 1; i >= 0; i -= 1) {
@@ -79,7 +79,7 @@ export interface PlanPreviewEventInfo {
  * @param allEvents - Full list of v1 events (for phase detection)
  * @returns Set of event IDs that should render PlanPreview
  */
-export function usePlanPreviewEvents(allEvents: DevMind AIEvent[]): Set<string> {
+export function usePlanPreviewEvents(allEvents: DevMindAIEvent[]): Set<string> {
   return useMemo(() => {
     const planPreviewEventIds = new Set<string>();
 

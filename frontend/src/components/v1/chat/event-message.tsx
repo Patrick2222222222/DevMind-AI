@@ -1,5 +1,5 @@
 import React from "react";
-import { DevMind AIEvent, MessageEvent, ActionEvent } from "#/types/v1/core";
+import { DevMindAIEvent, MessageEvent, ActionEvent } from "#/types/v1/core";
 import { FinishAction } from "#/types/v1/core/base/action";
 import {
   isActionEvent,
@@ -25,8 +25,8 @@ import { PlanPreview } from "../../features/chat/plan-preview";
 import { shouldShowPlanPreview } from "./hooks/use-plan-preview-events";
 
 interface EventMessageProps {
-  event: DevMind AIEvent & { isFromPlanningAgent?: boolean };
-  messages: DevMind AIEvent[];
+  event: DevMindAIEvent & { isFromPlanningAgent?: boolean };
+  messages: DevMindAIEvent[];
   isLastMessage: boolean;
   microagentStatus?: MicroagentStatus | null;
   microagentConversationId?: string;

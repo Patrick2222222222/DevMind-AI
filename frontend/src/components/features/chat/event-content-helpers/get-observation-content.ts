@@ -4,7 +4,7 @@ import {
   IPythonObservation,
   EditObservation,
   BrowseObservation,
-  DevMind AIObservation,
+  DevMindAIObservation,
   RecallObservation,
   TaskTrackingObservation,
 } from "#/types/core/observations";
@@ -147,7 +147,7 @@ const getTaskTrackingObservationContent = (
   return content;
 };
 
-export const getObservationContent = (event: DevMind AIObservation): string => {
+export const getObservationContent = (event: DevMindAIObservation): string => {
   switch (event.observation) {
     case "read":
       return getReadObservationContent(event);

@@ -1,4 +1,4 @@
-export type DevMind AIEventType =
+export type DevMindAIEventType =
   | "message"
   | "system"
   | "agent_state_changed"
@@ -21,25 +21,25 @@ export type DevMind AIEventType =
   | "task_tracking"
   | "user_rejected";
 
-export type DevMind AISourceType = "agent" | "user" | "environment";
+export type DevMindAISourceType = "agent" | "user" | "environment";
 
-interface DevMind AIBaseEvent {
+interface DevMindAIBaseEvent {
   id: number;
-  source: DevMind AISourceType;
+  source: DevMindAISourceType;
   message: string;
   timestamp: string; // ISO 8601
 }
 
-export interface DevMind AIActionEvent<
-  T extends DevMind AIEventType,
-> extends DevMind AIBaseEvent {
+export interface DevMindAIActionEvent<
+  T extends DevMindAIEventType,
+> extends DevMindAIBaseEvent {
   action: T;
   args: Record<string, unknown>;
 }
 
-export interface DevMind AIObservationEvent<
-  T extends DevMind AIEventType,
-> extends DevMind AIBaseEvent {
+export interface DevMindAIObservationEvent<
+  T extends DevMindAIEventType,
+> extends DevMindAIBaseEvent {
   cause: number;
   observation: T;
   content: string;

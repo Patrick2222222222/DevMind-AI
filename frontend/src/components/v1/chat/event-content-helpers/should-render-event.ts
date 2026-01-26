@@ -1,4 +1,4 @@
-import { DevMind AIEvent } from "#/types/v1/core";
+import { DevMindAIEvent } from "#/types/v1/core";
 import {
   isActionEvent,
   isObservationEvent,
@@ -7,7 +7,7 @@ import {
   isConversationStateUpdateEvent,
 } from "#/types/v1/type-guards";
 
-export const shouldRenderEvent = (event: DevMind AIEvent) => {
+export const shouldRenderEvent = (event: DevMindAIEvent) => {
   // Explicitly exclude system events that should not be rendered in chat
   if (isConversationStateUpdateEvent(event)) {
     return false;
@@ -54,5 +54,5 @@ export const shouldRenderEvent = (event: DevMind AIEvent) => {
   return false;
 };
 
-export const hasUserEvent = (events: DevMind AIEvent[]) =>
+export const hasUserEvent = (events: DevMindAIEvent[]) =>
   events.some((event) => event.source === "user");

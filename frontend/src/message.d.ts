@@ -1,5 +1,5 @@
-import { DevMind AIObservation } from "./types/core/observations";
-import { DevMind AIAction } from "./types/core/actions";
+import { DevMindAIObservation } from "./types/core/observations";
+import { DevMindAIAction } from "./types/core/actions";
 
 export type Message = {
   sender: "user" | "assistant";
@@ -11,6 +11,6 @@ export type Message = {
   pending?: boolean;
   translationID?: string;
   eventID?: number;
-  observation?: { payload: DevMind AIObservation };
-  action?: { payload: DevMind AIAction };
+  observation?: { payload: DevMindAIObservation };
+  action?: { payload: DevMindAIAction };
 };

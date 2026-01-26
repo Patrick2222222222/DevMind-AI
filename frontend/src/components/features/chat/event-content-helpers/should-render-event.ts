@@ -1,27 +1,27 @@
-import { DevMind AIAction } from "#/types/core/actions";
-import { DevMind AIEventType } from "#/types/core/base";
+import { DevMindAIAction } from "#/types/core/actions";
+import { DevMindAIEventType } from "#/types/core/base";
 import {
   isCommandAction,
   isCommandObservation,
-  isDevMind AIAction,
-  isDevMind AIObservation,
+  isDevMindAIAction,
+  isDevMindAIObservation,
 } from "#/types/core/guards";
-import { DevMind AIObservation } from "#/types/core/observations";
+import { DevMindAIObservation } from "#/types/core/observations";
 
-const COMMON_NO_RENDER_LIST: DevMind AIEventType[] = [
+const COMMON_NO_RENDER_LIST: DevMindAIEventType[] = [
   "system",
   "agent_state_changed",
   "change_agent_state",
 ];
 
-const ACTION_NO_RENDER_LIST: DevMind AIEventType[] = ["recall"];
+const ACTION_NO_RENDER_LIST: DevMindAIEventType[] = ["recall"];
 
-const OBSERVATION_NO_RENDER_LIST: DevMind AIEventType[] = ["think"];
+const OBSERVATION_NO_RENDER_LIST: DevMindAIEventType[] = ["think"];
 
 export const shouldRenderEvent = (
-  event: DevMind AIAction | DevMind AIObservation,
+  event: DevMindAIAction | DevMindAIObservation,
 ) => {
-  if (isDevMind AIAction(event)) {
+  if (isDevMindAIAction(event)) {
     if (isCommandAction(event) && event.source === "user") {
       // For user commands, we always hide them from the chat interface
       return false;
@@ -31,7 +31,7 @@ export const shouldRenderEvent = (
     return !noRenderList.includes(event.action);
   }
 
-  if (isDevMind AIObservation(event)) {
+  if (isDevMindAIObservation(event)) {
     if (isCommandObservation(event) && event.source === "user") {
       // For user commands, we always hide them from the chat interface
       return false;
@@ -47,6 +47,6 @@ export const shouldRenderEvent = (
 };
 
 export const hasUserEvent = (
-  events: (DevMind AIAction | DevMind AIObservation)[],
+  events: (DevMindAIAction | DevMindAIObservation)[],
 ) =>
-  events.some((event) => isDevMind AIAction(event) && event.source === "user");
+  events.some((event) => isDevMindAIAction(event) && event.source === "user");

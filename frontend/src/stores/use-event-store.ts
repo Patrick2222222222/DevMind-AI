@@ -1,11 +1,11 @@
 import { create } from "zustand";
-import { DevMind AIEvent } from "#/types/v1/core";
+import { DevMindAIEvent } from "#/types/v1/core";
 import { handleEventForUI } from "#/utils/handle-event-for-ui";
-import { DevMind AIParsedEvent } from "#/types/core";
+import { DevMindAIParsedEvent } from "#/types/core";
 import { isV1Event } from "#/types/v1/type-guards";
 
 // While we transition to v1 events, our store can handle both v0 and v1 events
-export type OHEvent = (DevMind AIEvent | DevMind AIParsedEvent) & {
+export type OHEvent = (DevMindAIEvent | DevMindAIParsedEvent) & {
   isFromPlanningAgent?: boolean;
 };
 

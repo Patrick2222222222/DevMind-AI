@@ -6,8 +6,8 @@ import { I18nKey } from "#/i18n/declaration";
 import ArrowDown from "#/icons/angle-down-solid.svg?react";
 import ArrowUp from "#/icons/angle-up-solid.svg?react";
 import CheckCircle from "#/icons/check-circle-solid.svg?react";
-import { DevMind AIAction } from "#/types/core/actions";
-import { DevMind AIObservation } from "#/types/core/observations";
+import { DevMindAIAction } from "#/types/core/actions";
+import { DevMindAIObservation } from "#/types/core/observations";
 import { cn } from "#/utils/utils";
 import { MarkdownRenderer } from "../markdown/markdown-renderer";
 import { MonoComponent } from "./mono-component";
@@ -23,8 +23,8 @@ interface ExpandableMessageProps {
   message: string;
   type: string;
   success?: boolean;
-  observation?: { payload: DevMind AIObservation };
-  action?: { payload: DevMind AIAction };
+  observation?: { payload: DevMindAIObservation };
+  action?: { payload: DevMindAIAction };
 }
 
 export function ExpandableMessage({

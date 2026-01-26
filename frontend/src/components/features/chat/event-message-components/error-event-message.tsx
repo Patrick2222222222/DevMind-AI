@@ -1,5 +1,5 @@
 import React from "react";
-import { DevMind AIObservation } from "#/types/core/observations";
+import { DevMindAIObservation } from "#/types/core/observations";
 import { isErrorObservation } from "#/types/core/guards";
 import { ErrorMessage } from "../error-message";
 import { MicroagentStatusWrapper } from "./microagent-status-wrapper";
@@ -7,7 +7,7 @@ import { LikertScaleWrapper } from "./likert-scale-wrapper";
 import { MicroagentStatus } from "#/types/microagent-status";
 
 interface ErrorEventMessageProps {
-  event: DevMind AIObservation;
+  event: DevMindAIObservation;
   microagentStatus?: MicroagentStatus | null;
   microagentConversationId?: string;
   microagentPRUrl?: string;

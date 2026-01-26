@@ -631,7 +631,7 @@ export const shouldIncludeRepository = (
  * @param provider The git provider
  * @returns The query string for searching DevMind AI repositories
  */
-export const getDevMind AIQuery = (provider: Provider | null): string => {
+export const getDevMindAIQuery = (provider: Provider | null): string => {
   const providerRepositorySuffix: Record<string, string> = {
     gitlab: "devmind-config",
     azure_devops: "devmind-config",
@@ -649,10 +649,10 @@ export const getDevMind AIQuery = (provider: Provider | null): string => {
  * @param provider The git provider
  * @returns True if the repository has the DevMind AI suffix
  */
-export const hasDevMind AISuffix = (
+export const hasDevMindAISuffix = (
   repo: GitRepository,
   provider: Provider | null,
-): boolean => repo.full_name.endsWith(`/${getDevMind AIQuery(provider)}`);
+): boolean => repo.full_name.endsWith(`/${getDevMindAIQuery(provider)}`);
 
 /**
  * Build headers for V1 API requests that require session authentication

@@ -1,7 +1,7 @@
 import { AgentState } from "../agent-state";
-import { DevMind AIObservationEvent } from "./base";
+import { DevMindAIObservationEvent } from "./base";
 
-export interface AgentStateChangeObservation extends DevMind AIObservationEvent<"agent_state_changed"> {
+export interface AgentStateChangeObservation extends DevMindAIObservationEvent<"agent_state_changed"> {
   source: "agent";
   extras: {
     agent_state: AgentState;
@@ -9,7 +9,7 @@ export interface AgentStateChangeObservation extends DevMind AIObservationEvent<
   };
 }
 
-export interface CommandObservation extends DevMind AIObservationEvent<"run"> {
+export interface CommandObservation extends DevMindAIObservationEvent<"run"> {
   source: "agent" | "user";
   extras: {
     command: string;
@@ -18,7 +18,7 @@ export interface CommandObservation extends DevMind AIObservationEvent<"run"> {
   };
 }
 
-export interface IPythonObservation extends DevMind AIObservationEvent<"run_ipython"> {
+export interface IPythonObservation extends DevMindAIObservationEvent<"run_ipython"> {
   source: "agent";
   extras: {
     code: string;
@@ -26,14 +26,14 @@ export interface IPythonObservation extends DevMind AIObservationEvent<"run_ipyt
   };
 }
 
-export interface DelegateObservation extends DevMind AIObservationEvent<"delegate"> {
+export interface DelegateObservation extends DevMindAIObservationEvent<"delegate"> {
   source: "agent";
   extras: {
     outputs: Record<string, unknown>;
   };
 }
 
-export interface BrowseObservation extends DevMind AIObservationEvent<"browse"> {
+export interface BrowseObservation extends DevMindAIObservationEvent<"browse"> {
   source: "agent";
   extras: {
     url: string;
@@ -50,7 +50,7 @@ export interface BrowseObservation extends DevMind AIObservationEvent<"browse"> 
   };
 }
 
-export interface BrowseInteractiveObservation extends DevMind AIObservationEvent<"browse_interactive"> {
+export interface BrowseInteractiveObservation extends DevMindAIObservationEvent<"browse_interactive"> {
   source: "agent";
   extras: {
     url: string;
@@ -67,7 +67,7 @@ export interface BrowseInteractiveObservation extends DevMind AIObservationEvent
   };
 }
 
-export interface WriteObservation extends DevMind AIObservationEvent<"write"> {
+export interface WriteObservation extends DevMindAIObservationEvent<"write"> {
   source: "agent";
   extras: {
     path: string;
@@ -75,7 +75,7 @@ export interface WriteObservation extends DevMind AIObservationEvent<"write"> {
   };
 }
 
-export interface ReadObservation extends DevMind AIObservationEvent<"read"> {
+export interface ReadObservation extends DevMindAIObservationEvent<"read"> {
   source: "agent";
   extras: {
     path: string;
@@ -83,7 +83,7 @@ export interface ReadObservation extends DevMind AIObservationEvent<"read"> {
   };
 }
 
-export interface EditObservation extends DevMind AIObservationEvent<"edit"> {
+export interface EditObservation extends DevMindAIObservationEvent<"edit"> {
   source: "agent";
   extras: {
     path: string;
@@ -92,14 +92,14 @@ export interface EditObservation extends DevMind AIObservationEvent<"edit"> {
   };
 }
 
-export interface ErrorObservation extends DevMind AIObservationEvent<"error"> {
+export interface ErrorObservation extends DevMindAIObservationEvent<"error"> {
   source: "user";
   extras: {
     error_id?: string;
   };
 }
 
-export interface AgentThinkObservation extends DevMind AIObservationEvent<"think"> {
+export interface AgentThinkObservation extends DevMindAIObservationEvent<"think"> {
   source: "agent";
   extras: {
     thought: string;
@@ -112,7 +112,7 @@ export interface MicroagentKnowledge {
   content: string;
 }
 
-export interface RecallObservation extends DevMind AIObservationEvent<"recall"> {
+export interface RecallObservation extends DevMindAIObservationEvent<"recall"> {
   source: "agent";
   extras: {
     recall_type?: "workspace_context" | "knowledge";
@@ -128,7 +128,7 @@ export interface RecallObservation extends DevMind AIObservationEvent<"recall"> 
   };
 }
 
-export interface MCPObservation extends DevMind AIObservationEvent<"mcp"> {
+export interface MCPObservation extends DevMindAIObservationEvent<"mcp"> {
   source: "agent";
   extras: {
     name: string;
@@ -136,12 +136,12 @@ export interface MCPObservation extends DevMind AIObservationEvent<"mcp"> {
   };
 }
 
-export interface UserRejectedObservation extends DevMind AIObservationEvent<"user_rejected"> {
+export interface UserRejectedObservation extends DevMindAIObservationEvent<"user_rejected"> {
   source: "agent";
   extras: Record<string, unknown>;
 }
 
-export interface TaskTrackingObservation extends DevMind AIObservationEvent<"task_tracking"> {
+export interface TaskTrackingObservation extends DevMindAIObservationEvent<"task_tracking"> {
   source: "agent";
   extras: {
     command: string;
@@ -154,7 +154,7 @@ export interface TaskTrackingObservation extends DevMind AIObservationEvent<"tas
   };
 }
 
-export type DevMind AIObservation =
+export type DevMindAIObservation =
   | AgentStateChangeObservation
   | AgentThinkObservation
   | CommandObservation
