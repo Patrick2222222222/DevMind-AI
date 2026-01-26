@@ -29,11 +29,11 @@ import { DEFAULT_SETTINGS } from "#/services/settings";
 import { getProviderId } from "#/utils/map-provider";
 import { DEFAULT_OPENHANDS_MODEL } from "#/utils/verified-models";
 
-interface OpenHandsApiKeyHelpProps {
+interface DevMind AIApiKeyHelpProps {
   testId: string;
 }
 
-function OpenHandsApiKeyHelp({ testId }: OpenHandsApiKeyHelpProps) {
+function DevMind AIApiKeyHelp({ testId }: DevMind AIApiKeyHelpProps) {
   const { t } = useTranslation();
 
   return (
@@ -48,7 +48,7 @@ function OpenHandsApiKeyHelp({ testId }: OpenHandsApiKeyHelpProps) {
       <p className="text-xs">
         {t(I18nKey.SETTINGS$LLM_BILLING_INFO)}{" "}
         <a
-          href="https://docs.all-hands.dev/usage/llms/openhands-llms"
+          href="https://docs.all-hands.dev/usage/llms/devmind-llms"
           rel="noreferrer noopener"
           target="_blank"
           className="underline underline-offset-2"
@@ -110,27 +110,27 @@ function LlmSettingsScreen() {
     resources?.models || [],
   );
 
-  // Determine if we should hide the API key input and use OpenHands-managed key (when using OpenHands provider in SaaS mode)
+  // Determine if we should hide the API key input and use DevMind AI-managed key (when using DevMind AI provider in SaaS mode)
   const currentModel = currentSelectedModel || settings?.llm_model;
 
   const isSaasMode = config?.APP_MODE === "saas";
 
-  const isOpenHandsProvider = () => {
+  const isDevMind AIProvider = () => {
     if (view === "basic") {
-      return selectedProvider === "openhands";
+      return selectedProvider === "devmind";
     }
 
     if (view === "advanced") {
       if (dirtyInputs.model) {
-        return currentModel?.startsWith("openhands/");
+        return currentModel?.startsWith("devmind/");
       }
-      return settings?.llm_model?.startsWith("openhands/");
+      return settings?.llm_model?.startsWith("devmind/");
     }
 
     return false;
   };
 
-  const shouldUseOpenHandsKey = isOpenHandsProvider() && isSaasMode;
+  const shouldUseDevMind AIKey = isDevMind AIProvider() && isSaasMode;
 
   // Determine if we should hide the agent dropdown when V1 conversation API is enabled
   const isV1Enabled = settings?.v1_enabled;
@@ -225,8 +225,8 @@ function LlmSettingsScreen() {
 
     const fullLlmModel = provider && model && `${provider}/${model}`;
 
-    // Use OpenHands-managed key for OpenHands provider in SaaS mode
-    const finalApiKey = shouldUseOpenHandsKey ? null : apiKey;
+    // Use DevMind AI-managed key for DevMind AI provider in SaaS mode
+    const finalApiKey = shouldUseDevMind AIKey ? null : apiKey;
 
     saveSettings(
       {
@@ -276,8 +276,8 @@ function LlmSettingsScreen() {
       .get("security-analyzer-input")
       ?.toString();
 
-    // Use OpenHands-managed key for OpenHands provider in SaaS mode
-    const finalApiKey = shouldUseOpenHandsKey ? null : apiKey;
+    // Use DevMind AI-managed key for DevMind AI provider in SaaS mode
+    const finalApiKey = shouldUseDevMind AIKey ? null : apiKey;
 
     saveSettings(
       {
@@ -517,14 +517,14 @@ function LlmSettingsScreen() {
                     onDefaultValuesChanged={onDefaultValuesChanged}
                     wrapperClassName="!flex-col !gap-6"
                   />
-                  {(settings.llm_model?.startsWith("openhands/") ||
-                    currentSelectedModel?.startsWith("openhands/")) && (
-                    <OpenHandsApiKeyHelp testId="openhands-api-key-help" />
+                  {(settings.llm_model?.startsWith("devmind/") ||
+                    currentSelectedModel?.startsWith("devmind/")) && (
+                    <DevMind AIApiKeyHelp testId="devmind-api-key-help" />
                   )}
                 </>
               )}
 
-              {!shouldUseOpenHandsKey && (
+              {!shouldUseDevMind AIKey && (
                 <>
                   <SettingsInput
                     testId="llm-api-key-input"
@@ -567,9 +567,9 @@ function LlmSettingsScreen() {
                 className="w-full max-w-[680px]"
                 onChange={handleCustomModelIsDirty}
               />
-              {(settings.llm_model?.startsWith("openhands/") ||
-                currentSelectedModel?.startsWith("openhands/")) && (
-                <OpenHandsApiKeyHelp testId="openhands-api-key-help-2" />
+              {(settings.llm_model?.startsWith("devmind/") ||
+                currentSelectedModel?.startsWith("devmind/")) && (
+                <DevMind AIApiKeyHelp testId="devmind-api-key-help-2" />
               )}
 
               <SettingsInput
@@ -583,7 +583,7 @@ function LlmSettingsScreen() {
                 onChange={handleBaseUrlIsDirty}
               />
 
-              {!shouldUseOpenHandsKey && (
+              {!shouldUseDevMind AIKey && (
                 <>
                   <SettingsInput
                     testId="llm-api-key-input"

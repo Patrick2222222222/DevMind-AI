@@ -1,6 +1,6 @@
 import React from "react";
-import { OpenHandsAction } from "#/types/core/actions";
-import { isOpenHandsAction } from "#/types/core/guards";
+import { DevMind AIAction } from "#/types/core/actions";
+import { isDevMind AIAction } from "#/types/core/guards";
 import { ChatMessage } from "../chat-message";
 import { MicroagentStatusWrapper } from "./microagent-status-wrapper";
 import { MicroagentStatus } from "#/types/microagent-status";
@@ -10,7 +10,7 @@ const hasThoughtProperty = (
 ): obj is { thought: string } => "thought" in obj && !!obj.thought;
 
 interface ObservationPairEventMessageProps {
-  event: OpenHandsAction;
+  event: DevMind AIAction;
   microagentStatus?: MicroagentStatus | null;
   microagentConversationId?: string;
   microagentPRUrl?: string;
@@ -28,7 +28,7 @@ export function ObservationPairEventMessage({
   microagentPRUrl,
   actions,
 }: ObservationPairEventMessageProps) {
-  if (!isOpenHandsAction(event)) {
+  if (!isDevMind AIAction(event)) {
     return null;
   }
 

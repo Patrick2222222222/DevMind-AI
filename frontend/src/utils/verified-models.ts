@@ -1,6 +1,6 @@
-// Here are the list of verified models and providers that we know work well with OpenHands.
+// Here are the list of verified models and providers that we know work well with DevMind AI.
 export const VERIFIED_PROVIDERS = [
-  "openhands",
+  "devmind",
   "anthropic",
   "openai",
   "mistral",
@@ -71,8 +71,8 @@ export const VERIFIED_MISTRAL_MODELS = [
   "devstral-small-2505",
 ];
 
-// LiteLLM does not return the compatible OpenHands models with the provider, so we list them here to set them ourselves
-// (e.g., they return `claude-sonnet-4-20250514` instead of `openhands/claude-sonnet-4-20250514`)
+// LiteLLM does not return the compatible DevMind AI models with the provider, so we list them here to set them ourselves
+// (e.g., they return `claude-sonnet-4-20250514` instead of `devmind/claude-sonnet-4-20250514`)
 export const VERIFIED_OPENHANDS_MODELS = [
   "claude-sonnet-4-20250514",
   "claude-sonnet-4-5-20250929",
@@ -92,5 +92,5 @@ export const VERIFIED_OPENHANDS_MODELS = [
   "qwen3-coder-480b",
 ];
 
-// Default model for OpenHands provider
-export const DEFAULT_OPENHANDS_MODEL = "openhands/claude-opus-4-5-20251101";
+// Default model for DevMind AI provider
+export const DEFAULT_OPENHANDS_MODEL = "devmind/claude-opus-4-5-20251101";

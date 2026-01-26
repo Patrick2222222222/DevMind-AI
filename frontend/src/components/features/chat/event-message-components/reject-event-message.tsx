@@ -1,10 +1,10 @@
 import React from "react";
-import { OpenHandsObservation } from "#/types/core/observations";
+import { DevMind AIObservation } from "#/types/core/observations";
 import { isRejectObservation } from "#/types/core/guards";
 import { ChatMessage } from "../chat-message";
 
 interface RejectEventMessageProps {
-  event: OpenHandsObservation;
+  event: DevMind AIObservation;
 }
 
 export function RejectEventMessage({ event }: RejectEventMessageProps) {

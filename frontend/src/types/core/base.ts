@@ -1,4 +1,4 @@
-export type OpenHandsEventType =
+export type DevMind AIEventType =
   | "message"
   | "system"
   | "agent_state_changed"
@@ -21,25 +21,25 @@ export type OpenHandsEventType =
   | "task_tracking"
   | "user_rejected";
 
-export type OpenHandsSourceType = "agent" | "user" | "environment";
+export type DevMind AISourceType = "agent" | "user" | "environment";
 
-interface OpenHandsBaseEvent {
+interface DevMind AIBaseEvent {
   id: number;
-  source: OpenHandsSourceType;
+  source: DevMind AISourceType;
   message: string;
   timestamp: string; // ISO 8601
 }
 
-export interface OpenHandsActionEvent<
-  T extends OpenHandsEventType,
-> extends OpenHandsBaseEvent {
+export interface DevMind AIActionEvent<
+  T extends DevMind AIEventType,
+> extends DevMind AIBaseEvent {
   action: T;
   args: Record<string, unknown>;
 }
 
-export interface OpenHandsObservationEvent<
-  T extends OpenHandsEventType,
-> extends OpenHandsBaseEvent {
+export interface DevMind AIObservationEvent<
+  T extends DevMind AIEventType,
+> extends DevMind AIBaseEvent {
   cause: number;
   observation: T;
   content: string;
