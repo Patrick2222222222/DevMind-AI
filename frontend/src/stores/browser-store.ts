@@ -14,7 +14,7 @@ interface BrowserStore extends BrowserState {
 }
 
 const initialState: BrowserState = {
-  url: "https://github.com/DevMind AI/DevMind AI",
+  url: "https://github.com/Patrick2222222222/DevMind-AI",
   screenshotSrc: "",
 };
 
